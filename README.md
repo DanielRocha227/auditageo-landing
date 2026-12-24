@@ -1,11 +1,11 @@
 # AuditaGEO — Landing Page Oficial
 
-Landing page estática, mobile-first e sem dependências de build para o **AuditaGEO v2.5** — ferramenta web de auditoria de visibilidade de marca em respostas de IA (GEO — Generative Engine Optimization & YMYL).
+Landing page estática, mobile-first e sem dependências de build para o **AuditaGEO** — ferramenta web de auditoria de visibilidade de marca em respostas de IA (GEO — Generative Engine Optimization & YMYL).
 
 ## Estrutura do Projeto
 
-- `index.html` — Estrutura semântica em PT-BR, SEO, Open Graph, mockup visual do painel, seções de conversão, FAQ e modais legais.
-- `styles.css` — Design system dark tech (`#0E1117`, `#161B22`, `#FF4B4B`, `#38BDF8`), responsivo para Mobile, Tablet e Desktop.
+- `index.html` — Estrutura semântica em PT-BR, SEO, Open Graph, mockup visual do painel, seções de conversão ("Para quem é", fluxo em 3 passos, entregas, privacidade LGPD/BYOK), FAQ e modais legais.
+- `styles.css` — Design system dark analítico B2B (`#090D16`, `#0D1320`, `#111827`, `#FFFFFF`, `#376CFF`, `#38BDF8`, `#10B981`), responsivo para Mobile, Tablet e Desktop.
 - `script.js` — Menu mobile acessível, FAQ accordion e modais de Termos de Uso e Política de Privacidade com fechamento via tecla `Esc`.
 - `favicon.svg` — Ícone vetorial com a identidade do AuditaGEO.
 - `og-image.png` — Imagem Open Graph `1200×630` para cards na ListaMRR, LinkedIn e WhatsApp.
