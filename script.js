@@ -56,6 +56,47 @@
     });
   }
 
+  /* Interactive Hero Executive Mockup Tabs (Accessible ARIA Tabs) */
+  var mockupTabs = Array.prototype.slice.call(
+    document.querySelectorAll('.mockup-tabs [role="tab"]')
+  );
+
+  function activateMockupTab(selectedTab, shouldFocus) {
+    mockupTabs.forEach(function (tab) {
+      var isSelected = tab === selectedTab;
+      tab.setAttribute('aria-selected', String(isSelected));
+      tab.classList.toggle('is-active', isSelected);
+      tab.tabIndex = isSelected ? 0 : -1;
+
+      var panelId = tab.getAttribute('aria-controls');
+      var panel = panelId ? document.getElementById(panelId) : null;
+      if (panel) {
+        panel.hidden = !isSelected;
+      }
+    });
+
+    if (shouldFocus && selectedTab) {
+      selectedTab.focus();
+    }
+  }
+
+  mockupTabs.forEach(function (tab, index) {
+    tab.addEventListener('click', function () {
+      activateMockupTab(tab, false);
+    });
+
+    tab.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        var nextIndex =
+          event.key === 'ArrowRight'
+            ? (index + 1) % mockupTabs.length
+            : (index - 1 + mockupTabs.length) % mockupTabs.length;
+        activateMockupTab(mockupTabs[nextIndex], true);
+      }
+    });
+  });
+
   /* Accessible FAQ Accordion */
   var faqTriggers = document.querySelectorAll('.faq-trigger');
   faqTriggers.forEach(function (trigger) {
