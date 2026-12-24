@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AuditaGEO — Auditoria de Visibilidade em IA (GEO) para Qualquer Mercado</title>
-  <meta name="description" content="Descubra quando a IA recomenda seus concorrentes no seu lugar. O AuditaGEO mede Share of Model Voice, Top-1 Share, sentimento, citações, risco YMYL e Agent-Readiness contra até 8 concorrentes. Teste grátis em 1 clique.">
+  <meta name="description" content="Descubra quando a IA recomenda seus concorrentes no seu lugar. O AuditaGEO audita respostas de IA em qualquer mercado e mostra quantas vezes sua marca é recomendada, quem ocupa o 1º lugar, sentimento e prontidão técnica contra até 8 concorrentes.">
   <meta name="theme-color" content="#090D16">
 
   <!-- Open Graph / Social (ListaMRR, LinkedIn, WhatsApp) -->
@@ -12,7 +12,7 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="AuditaGEO">
   <meta property="og:title" content="AuditaGEO — Descubra quando a IA recomenda seus concorrentes no seu lugar">
-  <meta property="og:description" content="Auditoria de Visibilidade em IA (GEO) para qualquer mercado: compare Share of Model Voice, Top-1 Share, sentimento, citações e Agent-Readiness contra até 8 concorrentes. Demo grátis em 1 clique.">
+  <meta property="og:description" content="Auditoria de Visibilidade em IA (GEO) para qualquer mercado: veja quantas vezes sua marca é recomendada, quem ocupa o 1º lugar, sentimento e prontidão técnica contra até 8 concorrentes.">
   <meta property="og:image" content="/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -112,6 +112,14 @@
           "@type": "Answer",
           "text": "Você pode baixar quatro entregáveis prontos: Memorando Executivo estruturado na Pirâmide de Minto (.md), planilha Excel completa (.xlsx), CSV auditável com 21 colunas no padrão Excel Brasil e o banco SQLite isolado da sessão (.db)."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "Não tenho tempo ou equipe técnica — vocês entregam o diagnóstico pronto para minha marca ou agência?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim. Além de poder testar gratuitamente no Modo Simulado ou rodar com sua própria chave do Google Gemini, você pode clicar em 'Pedir Diagnóstico da Minha Marca' para receber uma auditoria sob medida conduzida com o AuditaGEO, incluindo planilha completa, CSV auditável e Memorando Executivo com prioridades práticas."
+        }
       }
     ]
   }
@@ -209,7 +217,7 @@
           <h1 id="hero-title">Descubra quando a IA recomenda seus concorrentes no seu lugar.</h1>
 
           <p class="hero-subtitle">
-            O <strong>AuditaGEO</strong> audita respostas de IA para qualquer mercado e mede, com dados reproduzíveis, sua presença de marca (<strong>Share of Model Voice</strong>), <strong>Top-1 Share</strong>, sentimento, citações e prontidão técnica do site contra até <strong>8 concorrentes</strong>.
+            O <strong>AuditaGEO</strong> audita respostas de IA em qualquer mercado e mostra, com dados reproduzíveis, <strong>quantas vezes sua marca é recomendada, quem ocupa o 1º lugar</strong>, o sentimento das respostas e o que bloqueia seu site frente a até <strong>8 concorrentes</strong>.
           </p>
 
           <div class="hero-ctas">
@@ -224,9 +232,13 @@
                 <path d="M4.5 10h11m0 0l-4.25-4.25M15.5 10l-4.25 4.25" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
-            <a class="btn btn-secondary btn-lg" href="#comparativo">
-              Ver comparativo
-            </a>
+            <button
+              type="button"
+              class="btn btn-secondary btn-lg"
+              data-modal-open="modal-diagnostico"
+            >
+              Pedir Diagnóstico da Minha Marca
+            </button>
           </div>
 
           <ul class="trust-pills" aria-label="Sinais de confiança">
@@ -301,13 +313,13 @@
                 <div class="kpi-grid">
                   <div class="kpi-card">
                     <span class="kpi-label">Presença Ponderada</span>
-                    <strong class="kpi-value kpi-value-cyan">68,4%</strong>
-                    <span class="kpi-delta positive">+14,2% vs. média</span>
+                    <strong class="kpi-value kpi-value-cyan">29,4%</strong>
+                    <span class="kpi-delta negative">-18,6% vs. líder</span>
                   </div>
                   <div class="kpi-card">
                     <span class="kpi-label">Top-1 Share</span>
-                    <strong class="kpi-value kpi-value-emerald">41,0%</strong>
-                    <span class="kpi-delta">Líder em 41% dos prompts</span>
+                    <strong class="kpi-value">11,0%</strong>
+                    <span class="kpi-delta">Líder em apenas 11% dos prompts</span>
                   </div>
                   <div class="kpi-card">
                     <span class="kpi-label">Marcas/Resposta</span>
@@ -334,47 +346,47 @@
                   </div>
 
                   <div class="bar-list">
-                    <div class="bar-row bar-row-featured">
+                    <div class="bar-row">
                       <div class="bar-meta">
-                        <span class="bar-name">Sua Marca</span>
-                        <span class="bar-score">74% / 62%</span>
+                        <span class="bar-name">Concorrente A <span class="bar-role-tag">Líder</span></span>
+                        <span class="bar-score">74% / 68%</span>
                       </div>
                       <div class="bar-tracks">
                         <div class="bar-track"><span class="bar-fill bar-blue" style="width: 74%;"></span></div>
-                        <div class="bar-track"><span class="bar-fill bar-cyan" style="width: 62%;"></span></div>
-                      </div>
-                    </div>
-
-                    <div class="bar-row">
-                      <div class="bar-meta">
-                        <span class="bar-name">Concorrente A</span>
-                        <span class="bar-score">61% / 68%</span>
-                      </div>
-                      <div class="bar-tracks">
-                        <div class="bar-track"><span class="bar-fill bar-blue-muted" style="width: 61%;"></span></div>
-                        <div class="bar-track"><span class="bar-fill bar-cyan-muted" style="width: 68%;"></span></div>
+                        <div class="bar-track"><span class="bar-fill bar-cyan" style="width: 68%;"></span></div>
                       </div>
                     </div>
 
                     <div class="bar-row">
                       <div class="bar-meta">
                         <span class="bar-name">Concorrente B</span>
-                        <span class="bar-score">48% / 44%</span>
+                        <span class="bar-score">58% / 51%</span>
                       </div>
                       <div class="bar-tracks">
-                        <div class="bar-track"><span class="bar-fill bar-blue-muted" style="width: 48%;"></span></div>
-                        <div class="bar-track"><span class="bar-fill bar-cyan-muted" style="width: 44%;"></span></div>
+                        <div class="bar-track"><span class="bar-fill bar-blue-muted" style="width: 58%;"></span></div>
+                        <div class="bar-track"><span class="bar-fill bar-cyan-muted" style="width: 51%;"></span></div>
+                      </div>
+                    </div>
+
+                    <div class="bar-row bar-row-you">
+                      <div class="bar-meta">
+                        <span class="bar-name">Sua Marca <span class="you-pill">Você</span></span>
+                        <span class="bar-score bar-score-you">34% / 24%</span>
+                      </div>
+                      <div class="bar-tracks">
+                        <div class="bar-track"><span class="bar-fill bar-blue" style="width: 34%;"></span></div>
+                        <div class="bar-track"><span class="bar-fill bar-cyan" style="width: 24%;"></span></div>
                       </div>
                     </div>
 
                     <div class="bar-row">
                       <div class="bar-meta">
                         <span class="bar-name">Concorrente C</span>
-                        <span class="bar-score">31% / 26%</span>
+                        <span class="bar-score">22% / 19%</span>
                       </div>
                       <div class="bar-tracks">
-                        <div class="bar-track"><span class="bar-fill bar-blue-muted" style="width: 31%;"></span></div>
-                        <div class="bar-track"><span class="bar-fill bar-cyan-muted" style="width: 26%;"></span></div>
+                        <div class="bar-track"><span class="bar-fill bar-blue-muted" style="width: 22%;"></span></div>
+                        <div class="bar-track"><span class="bar-fill bar-cyan-muted" style="width: 19%;"></span></div>
                       </div>
                     </div>
                   </div>
@@ -392,39 +404,39 @@
                 <div class="kpi-grid kpi-grid-ymyl">
                   <div class="kpi-card">
                     <span class="kpi-label">Score de Segurança YMYL</span>
-                    <strong class="kpi-value kpi-value-emerald">92/100</strong>
-                    <span class="kpi-delta positive">Conformidade alta</span>
+                    <strong class="kpi-value">64/100</strong>
+                    <span class="kpi-delta negative">2 pontos de atenção</span>
                   </div>
                   <div class="kpi-card">
                     <span class="kpi-label">Agent-Readiness (SSR &amp; Schema)</span>
-                    <strong class="kpi-value kpi-value-cyan">88%</strong>
-                    <span class="kpi-delta">Legível p/ agentes de IA</span>
+                    <strong class="kpi-value kpi-value-cyan">58%</strong>
+                    <span class="kpi-delta">Abaixo do líder (91%)</span>
                   </div>
                   <div class="kpi-card kpi-card-wide">
-                    <span class="kpi-label">Alucinações Críticas</span>
-                    <strong class="kpi-value kpi-value-emerald">0 detectadas</strong>
-                    <span class="kpi-delta positive">Respostas alinhadas às fontes oficiais</span>
+                    <span class="kpi-label">Diagnóstico Técnico</span>
+                    <strong class="kpi-value kpi-value-alert">2 lacunas técnicas detectadas</strong>
+                    <span class="kpi-delta">Bloqueios que favorecem citações do Concorrente A</span>
                   </div>
                 </div>
 
                 <div class="chart-card checklist-card">
                   <div class="checklist-header">
                     <span class="chart-title">Scanner de Legibilidade (Sua Marca vs. Concorrente A)</span>
-                    <span class="chart-sub">Sinais técnicos que influenciam citações por agentes</span>
+                    <span class="chart-sub">Fatores técnicos que explicam a perda de citações</span>
                   </div>
 
                   <ul class="readiness-list">
                     <li class="readiness-row">
                       <span class="readiness-item-name">HTML Server-Side (SSR)</span>
                       <div class="readiness-badges">
-                        <span class="r-badge r-ok">Sua Marca: OK</span>
-                        <span class="r-badge r-warn">Rival A: Parcial</span>
+                        <span class="r-badge r-alert">Sua Marca: Parcial</span>
+                        <span class="r-badge r-ok">Rival A: OK</span>
                       </div>
                     </li>
                     <li class="readiness-row">
                       <span class="readiness-item-name">Schema.org &amp; Metadados</span>
                       <div class="readiness-badges">
-                        <span class="r-badge r-ok">Sua Marca: OK</span>
+                        <span class="r-badge r-alert">Sua Marca: Ausente</span>
                         <span class="r-badge r-ok">Rival A: OK</span>
                       </div>
                     </li>
@@ -432,14 +444,14 @@
                       <span class="readiness-item-name">Acesso a Crawlers de IA</span>
                       <div class="readiness-badges">
                         <span class="r-badge r-ok">Sua Marca: Livre</span>
-                        <span class="r-badge r-muted">Rival A: Bloqueado</span>
+                        <span class="r-badge r-ok">Rival A: Livre</span>
                       </div>
                     </li>
                     <li class="readiness-row">
                       <span class="readiness-item-name">Fontes &amp; Claims YMYL</span>
                       <div class="readiness-badges">
-                        <span class="r-badge r-ok">Sua Marca: 94%</span>
-                        <span class="r-badge r-warn">Rival A: 68%</span>
+                        <span class="r-badge r-warn">Sua Marca: 62%</span>
+                        <span class="r-badge r-ok">Rival A: 94%</span>
                       </div>
                     </li>
                   </ul>
@@ -579,9 +591,42 @@
               <span class="audience-badge">Agências &amp; Consultoria</span>
             </div>
             <h3>Agências de SEO, Growth e Consultores</h3>
-            <p>
-              Gere diagnósticos de GEO em minutos para prospectar novos contratos, justificar entregas mensais e entregar relatórios prontos em português sem pagar plataformas em dólar.
+            <p class="audience-lead">
+              Transforme GEO em nova receita recorrente sem pagar plataformas em dólar.
             </p>
+            <ul class="audience-list">
+              <li>
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                  <path d="M16.5 5.5L8.25 13.75L4 9.5" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Gere diagnósticos em minutos para prospectar novos contratos</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                  <path d="M16.5 5.5L8.25 13.75L4 9.5" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Defenda o fee mensal com métricas claras de visibilidade em IA</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                  <path d="M16.5 5.5L8.25 13.75L4 9.5" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Entregue Excel, CSV auditável e Memorando Executivo em português</span>
+              </li>
+            </ul>
+            <div class="audience-footer">
+              <button
+                type="button"
+                class="card-micro-cta"
+                data-modal-open="modal-diagnostico"
+                data-modal-profile="Agência de SEO / Consultor"
+              >
+                <span>Solicitar diagnóstico para clientes</span>
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+                  <path d="M4.5 10h11m0 0l-4.25-4.25M15.5 10l-4.25 4.25" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
           </article>
 
           <article class="card audience-card">
@@ -595,9 +640,42 @@
               <span class="audience-badge">Times In-house</span>
             </div>
             <h3>Marcas, E-commerces e Times de Marketing</h3>
-            <p>
-              Descubra onde concorrentes dominam recomendações de compra, identifique riscos informacionais (YMYL) e priorize melhorias técnicas no site para aumentar citações.
+            <p class="audience-lead">
+              Pare de perder recomendações de compra para concorrentes no escuro.
             </p>
+            <ul class="audience-list">
+              <li>
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                  <path d="M16.5 5.5L8.25 13.75L4 9.5" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Descubra quem a IA indica em 1º lugar no seu segmento</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                  <path d="M16.5 5.5L8.25 13.75L4 9.5" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Identifique alucinações e riscos regulatórios (YMYL) na hora</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                  <path d="M16.5 5.5L8.25 13.75L4 9.5" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Priorize ajustes técnicos (Agent-Readiness) para ganhar citações</span>
+              </li>
+            </ul>
+            <div class="audience-footer">
+              <button
+                type="button"
+                class="card-micro-cta"
+                data-modal-open="modal-diagnostico"
+                data-modal-profile="Marca / E-commerce / Time In-house"
+              >
+                <span>Solicitar diagnóstico da minha marca</span>
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+                  <path d="M4.5 10h11m0 0l-4.25-4.25M15.5 10l-4.25 4.25" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
           </article>
         </div>
       </div>
@@ -616,12 +694,12 @@
 
         <div class="comparison-wrap">
           <table class="comparison-table">
-            <caption class="sr-only">Comparativo entre Auditoria Manual em Chat, Ferramentas Gringas em dólar e AuditaGEO</caption>
+            <caption class="sr-only">Comparativo entre Auditoria Manual em Chat, Plataformas Internacionais em dólar e AuditaGEO</caption>
             <thead>
               <tr>
                 <th scope="col" class="col-criterion">Critério</th>
                 <th scope="col">Auditoria Manual em Chat</th>
-                <th scope="col">Ferramentas Gringas (US$)</th>
+                <th scope="col">Plataformas Internacionais (US$)</th>
                 <th scope="col" class="col-featured">
                   <span class="col-featured-label">AuditaGEO</span>
                 </th>
@@ -631,7 +709,7 @@
               <tr>
                 <th scope="row" class="cell-criterion">Tempo por diagnóstico</th>
                 <td data-label="Auditoria Manual em Chat">Horas copiando respostas</td>
-                <td data-label="Ferramentas Gringas (US$)">Rápido, mas exige setup caro</td>
+                <td data-label="Plataformas Internacionais (US$)">Rápido, mas exige setup caro</td>
                 <td data-label="AuditaGEO" class="cell-featured">
                   <span class="check-inline" aria-hidden="true"></span>
                   <strong>Minutos (Demo pronta em 1 clique)</strong>
@@ -640,7 +718,7 @@
               <tr>
                 <th scope="row" class="cell-criterion">Transparência da metodologia</th>
                 <td data-label="Auditoria Manual em Chat">Subjetiva / sem padronização</td>
-                <td data-label="Ferramentas Gringas (US$)">Score caixa-preta difícil de auditar</td>
+                <td data-label="Plataformas Internacionais (US$)">Score caixa-preta difícil de auditar</td>
                 <td data-label="AuditaGEO" class="cell-featured">
                   <span class="check-inline" aria-hidden="true"></span>
                   <strong>100% auditável (CSV 21 colunas + SQLite)</strong>
@@ -649,7 +727,7 @@
               <tr>
                 <th scope="row" class="cell-criterion">Dual Mode (LLM Pura vs. Busca)</th>
                 <td data-label="Auditoria Manual em Chat">Manual e sem comparação estruturada</td>
-                <td data-label="Ferramentas Gringas (US$)">Raramente separado</td>
+                <td data-label="Plataformas Internacionais (US$)">Raramente separado</td>
                 <td data-label="AuditaGEO" class="cell-featured">
                   <span class="check-inline" aria-hidden="true"></span>
                   <strong>Comparativo automático lado a lado</strong>
@@ -658,7 +736,7 @@
               <tr>
                 <th scope="row" class="cell-criterion">Análise de Risco YMYL &amp; Agent-Readiness</th>
                 <td data-label="Auditoria Manual em Chat">Não possui</td>
-                <td data-label="Ferramentas Gringas (US$)">Módulos separados / Enterprise</td>
+                <td data-label="Plataformas Internacionais (US$)">Módulos separados / Enterprise</td>
                 <td data-label="AuditaGEO" class="cell-featured">
                   <span class="check-inline" aria-hidden="true"></span>
                   <strong>Integrado no mesmo diagnóstico</strong>
@@ -667,7 +745,7 @@
               <tr>
                 <th scope="row" class="cell-criterion">Custo para validar</th>
                 <td data-label="Auditoria Manual em Chat">Seu tempo operacional</td>
-                <td data-label="Ferramentas Gringas (US$)">Assinaturas altas em dólar</td>
+                <td data-label="Plataformas Internacionais (US$)">Assinaturas altas em dólar</td>
                 <td data-label="AuditaGEO" class="cell-featured">
                   <span class="check-inline" aria-hidden="true"></span>
                   <strong>Grátis para testar, sem cadastro e sem cartão</strong>
@@ -748,7 +826,7 @@
       <div class="container">
         <div class="section-header">
           <span class="section-kicker">O que o AuditaGEO entrega</span>
-          <h2 id="recursos-title">Os 4 pilares de uma auditoria GEO de nível executivo</h2>
+          <h2 id="recursos-title">Tudo o que uma auditoria GEO de nível executivo entrega</h2>
           <p class="section-lead">
             Visibilidade competitiva, qualidade informacional, prontidão técnica e entregáveis prontos — tudo na mesma auditoria.
           </p>
@@ -843,7 +921,7 @@
         <div class="privacy-panel">
           <div class="privacy-intro">
             <span class="section-kicker">Privacidade &amp; Arquitetura</span>
-            <h2 id="privacidade-title">Controle total dos seus dados — sem conta obrigatória e sem lock-in</h2>
+            <h2 id="privacidade-title">Controle total dos seus dados — sem conta obrigatória e sem fidelidade</h2>
             <p>
               Desenhado para oferecer rigor técnico, transparência operacional e governança sobre sua chave de API e seus relatórios.
             </p>
@@ -1033,6 +1111,26 @@
               </p>
             </div>
           </div>
+
+          <div class="faq-item">
+            <h3 class="faq-heading">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-7"
+                id="faq-btn-7"
+              >
+                <span>Não tenho tempo ou equipe técnica — vocês entregam o diagnóstico pronto para minha marca ou agência?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-7" role="region" aria-labelledby="faq-btn-7" hidden>
+              <p>
+                Sim. Além de poder testar gratuitamente no Modo Simulado ou rodar com sua própria chave do Google Gemini, você pode clicar em <strong>'Pedir Diagnóstico da Minha Marca'</strong> para receber uma auditoria sob medida conduzida com o AuditaGEO, incluindo planilha completa, CSV auditável e Memorando Executivo com prioridades práticas.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1058,6 +1156,16 @@
                 <path d="M4.5 10h11m0 0l-4.25-4.25M15.5 10l-4.25 4.25" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
+            <button
+              type="button"
+              class="final-cta-secondary-link"
+              data-modal-open="modal-diagnostico"
+            >
+              <span>Ou solicite um diagnóstico pronto</span>
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+                <path d="M4.5 10h11m0 0l-4.25-4.25M15.5 10l-4.25 4.25" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
           </div>
           <p class="final-cta-note">Sem cadastro • Demo imediata • Dados 100% privados</p>
         </div>
@@ -1091,6 +1199,84 @@
       </div>
     </div>
   </footer>
+
+  <!-- Modal Comercial: Solicitar Diagnóstico -->
+  <div
+    class="modal-overlay"
+    id="modal-diagnostico"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-diagnostico-title"
+    hidden
+  >
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <h2 id="modal-diagnostico-title">Solicite o Diagnóstico GEO da sua Marca</h2>
+        <button type="button" class="modal-close" data-modal-close aria-label="Fechar formulário de diagnóstico">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-content">
+        <p class="modal-subtitle">
+          Não quer configurar chave de API agora? Informe os dados abaixo e envie direto no WhatsApp para receber uma proposta de auditoria completa (Excel, CSV auditável e Memorando Executivo).
+        </p>
+
+        <form class="diag-form" id="form-diagnostico" novalidate>
+          <div class="form-field">
+            <label for="diag-nome">Seu nome <span class="req-mark" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="diag-nome"
+              name="nome"
+              required
+              autocomplete="name"
+              placeholder="Ex.: Mariana Silva"
+            >
+          </div>
+
+          <div class="form-field">
+            <label for="diag-marca">Marca ou URL do site <span class="req-mark" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="diag-marca"
+              name="marca"
+              required
+              placeholder="Ex.: SuaMarca ou https://suamarca.com.br"
+            >
+          </div>
+
+          <div class="form-field">
+            <label for="diag-perfil">Perfil <span class="req-mark" aria-hidden="true">*</span></label>
+            <select id="diag-perfil" name="perfil" required>
+              <option value="Marca / E-commerce / Time In-house">Marca / E-commerce / Time In-house</option>
+              <option value="Agência de SEO / Consultor">Agência de SEO / Consultor</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="diag-objetivo">Principal objetivo <span class="opt-mark">(opcional)</span></label>
+            <input
+              type="text"
+              id="diag-objetivo"
+              name="objetivo"
+              placeholder="Ex.: Comparar com 3 concorrentes"
+            >
+          </div>
+
+          <p class="form-feedback" id="diag-feedback" role="alert" aria-live="polite" hidden></p>
+
+          <button type="submit" class="btn btn-primary btn-block form-submit-btn">
+            <span>Continuar no WhatsApp</span>
+            <svg class="btn-arrow" viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+              <path d="M4.5 10h11m0 0l-4.25-4.25M15.5 10l-4.25 4.25" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal: Termos de Uso -->
   <div

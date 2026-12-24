@@ -1,3 +1,5 @@
+const COMMERCIAL_WHATSAPP = "5518999999999";
+
 (function () {
   'use strict';
 
@@ -120,11 +122,27 @@
     });
   });
 
-  /* Accessible Modals (Termos de Uso & Política de Privacidade) */
+  /* Accessible Modals (Diagnóstico Comercial, Termos de Uso & Política de Privacidade) */
   var activeModal = null;
   var lastFocusedElement = null;
+  var perfilSelect = document.getElementById('diag-perfil');
+  var diagFeedback = document.getElementById('diag-feedback');
+  var diagForm = document.getElementById('form-diagnostico');
 
-  function openModal(modalId) {
+  function clearDiagnosticValidation() {
+    if (diagFeedback) {
+      diagFeedback.hidden = true;
+      diagFeedback.textContent = '';
+    }
+    if (diagForm) {
+      var invalidEls = diagForm.querySelectorAll('.is-invalid');
+      invalidEls.forEach(function (el) {
+        el.classList.remove('is-invalid');
+      });
+    }
+  }
+
+  function openModal(modalId, preselectedProfile) {
     var modal = document.getElementById(modalId);
     if (!modal) return;
 
@@ -132,13 +150,31 @@
       closeModal(activeModal, false);
     }
 
+    if (modalId === 'modal-diagnostico') {
+      clearDiagnosticValidation();
+      if (preselectedProfile && perfilSelect) {
+        var matchingOption = Array.prototype.find.call(
+          perfilSelect.options,
+          function (opt) {
+            return opt.value === preselectedProfile;
+          }
+        );
+        if (matchingOption) {
+          perfilSelect.value = preselectedProfile;
+        }
+      }
+    }
+
     lastFocusedElement = document.activeElement;
     activeModal = modal;
     modal.hidden = false;
     document.body.classList.add('modal-open');
 
+    var firstInput = modal.querySelector('input, select');
     var closeButton = modal.querySelector('[data-modal-close]');
-    if (closeButton) {
+    if (modalId === 'modal-diagnostico' && firstInput) {
+      firstInput.focus();
+    } else if (closeButton) {
       closeButton.focus();
     }
   }
@@ -160,7 +196,8 @@
   modalOpenButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var targetId = btn.getAttribute('data-modal-open');
-      if (targetId) openModal(targetId);
+      var profile = btn.getAttribute('data-modal-profile');
+      if (targetId) openModal(targetId, profile);
     });
   });
 
@@ -179,6 +216,77 @@
       });
     });
   });
+
+  /* Commercial Diagnostic Form -> WhatsApp */
+  if (diagForm) {
+    var nomeInput = document.getElementById('diag-nome');
+    var marcaInput = document.getElementById('diag-marca');
+    var objetivoInput = document.getElementById('diag-objetivo');
+
+    [nomeInput, marcaInput, perfilSelect].forEach(function (field) {
+      if (!field) return;
+      field.addEventListener('input', function () {
+        field.classList.remove('is-invalid');
+        if (diagFeedback && !diagFeedback.hidden) {
+          diagFeedback.hidden = true;
+          diagFeedback.textContent = '';
+        }
+      });
+    });
+
+    diagForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      clearDiagnosticValidation();
+
+      var nome = nomeInput ? nomeInput.value.trim() : '';
+      var marca = marcaInput ? marcaInput.value.trim() : '';
+      var perfil = perfilSelect ? perfilSelect.value.trim() : '';
+      var objetivo = objetivoInput ? objetivoInput.value.trim() : '';
+
+      if (!nome) {
+        if (nomeInput) {
+          nomeInput.classList.add('is-invalid');
+          nomeInput.focus();
+        }
+        if (diagFeedback) {
+          diagFeedback.textContent = 'Por favor, informe o seu nome para continuar.';
+          diagFeedback.hidden = false;
+        }
+        return;
+      }
+
+      if (!marca) {
+        if (marcaInput) {
+          marcaInput.classList.add('is-invalid');
+          marcaInput.focus();
+        }
+        if (diagFeedback) {
+          diagFeedback.textContent = 'Por favor, informe a marca ou URL do site que deseja auditar.';
+          diagFeedback.hidden = false;
+        }
+        return;
+      }
+
+      var lines = [
+        'Olá! Gostaria de solicitar uma proposta de Diagnóstico GEO pelo AuditaGEO.',
+        '',
+        '• Nome: ' + nome,
+        '• Marca / Site: ' + marca,
+        '• Perfil: ' + perfil
+      ];
+
+      if (objetivo) {
+        lines.push('• Principal objetivo: ' + objetivo);
+      }
+
+      var message = lines.join('\n');
+      var whatsappUrl =
+        'https://wa.me/' + COMMERCIAL_WHATSAPP + '?text=' + encodeURIComponent(message);
+
+      diagForm.setAttribute('data-last-whatsapp-url', whatsappUrl);
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    });
+  }
 
   /* Global Escape key handler */
   document.addEventListener('keydown', function (event) {
