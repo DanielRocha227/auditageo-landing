@@ -1,4 +1,4 @@
-const COMMERCIAL_WHATSAPP = "5518999999999";
+const COMMERCIAL_WHATSAPP = "5518991917506";
 
 (function () {
   'use strict';
