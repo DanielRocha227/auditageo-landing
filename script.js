@@ -88,12 +88,19 @@ const COMMERCIAL_WHATSAPP = "5518991917506";
     });
 
     tab.addEventListener('keydown', function (event) {
-      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      var nextIndex = null;
+      if (event.key === 'ArrowRight') {
+        nextIndex = (index + 1) % mockupTabs.length;
+      } else if (event.key === 'ArrowLeft') {
+        nextIndex = (index - 1 + mockupTabs.length) % mockupTabs.length;
+      } else if (event.key === 'Home') {
+        nextIndex = 0;
+      } else if (event.key === 'End') {
+        nextIndex = mockupTabs.length - 1;
+      }
+
+      if (nextIndex !== null) {
         event.preventDefault();
-        var nextIndex =
-          event.key === 'ArrowRight'
-            ? (index + 1) % mockupTabs.length
-            : (index - 1 + mockupTabs.length) % mockupTabs.length;
         activateMockupTab(mockupTabs[nextIndex], true);
       }
     });
@@ -125,6 +132,32 @@ const COMMERCIAL_WHATSAPP = "5518991917506";
   /* Accessible Modals (Diagnóstico Comercial, Termos de Uso & Política de Privacidade) */
   var activeModal = null;
   var lastFocusedElement = null;
+  var backgroundLandmarks = Array.prototype.slice.call(
+    document.querySelectorAll('header, main, footer')
+  );
+  var FOCUSABLE_SELECTOR =
+    'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  function setBackgroundInert(isInert) {
+    backgroundLandmarks.forEach(function (el) {
+      if (isInert) {
+        el.setAttribute('inert', '');
+      } else {
+        el.removeAttribute('inert');
+      }
+    });
+  }
+
+  function getFocusableElements(container) {
+    if (!container) return [];
+    return Array.prototype.filter.call(
+      container.querySelectorAll(FOCUSABLE_SELECTOR),
+      function (el) {
+        return !el.hidden && el.offsetParent !== null;
+      }
+    );
+  }
+
   var perfilSelect = document.getElementById('diag-perfil');
   var diagFeedback = document.getElementById('diag-feedback');
   var diagForm = document.getElementById('form-diagnostico');
@@ -168,6 +201,7 @@ const COMMERCIAL_WHATSAPP = "5518991917506";
     lastFocusedElement = document.activeElement;
     activeModal = modal;
     modal.hidden = false;
+    setBackgroundInert(true);
     document.body.classList.add('modal-open');
 
     var firstInput = modal.querySelector('input, select');
@@ -184,6 +218,7 @@ const COMMERCIAL_WHATSAPP = "5518991917506";
     modal.hidden = true;
     if (activeModal === modal) {
       activeModal = null;
+      setBackgroundInert(false);
       document.body.classList.remove('modal-open');
     }
     if (restoreFocus !== false && lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
@@ -283,13 +318,46 @@ const COMMERCIAL_WHATSAPP = "5518991917506";
       var whatsappUrl =
         'https://wa.me/' + COMMERCIAL_WHATSAPP + '?text=' + encodeURIComponent(message);
 
-      diagForm.setAttribute('data-last-whatsapp-url', whatsappUrl);
-      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      var opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      if (!opened && diagFeedback) {
+        diagFeedback.textContent =
+          'Seu navegador bloqueou a abertura automática. Libere pop-ups para este site ou ';
+        var fallbackLink = document.createElement('a');
+        fallbackLink.href = whatsappUrl;
+        fallbackLink.target = '_blank';
+        fallbackLink.rel = 'noopener noreferrer';
+        fallbackLink.textContent = 'clique aqui para abrir o WhatsApp';
+        fallbackLink.style.textDecoration = 'underline';
+        fallbackLink.style.color = 'inherit';
+        diagFeedback.appendChild(fallbackLink);
+        diagFeedback.appendChild(document.createTextNode('.'));
+        diagFeedback.hidden = false;
+      }
     });
   }
 
-  /* Global Escape key handler */
+  /* Global Escape & Tab focus-trap handler */
   document.addEventListener('keydown', function (event) {
+    if (event.key === 'Tab' && activeModal) {
+      var focusables = getFocusableElements(activeModal);
+      if (focusables.length === 0) {
+        event.preventDefault();
+        return;
+      }
+      var firstFocusable = focusables[0];
+      var lastFocusable = focusables[focusables.length - 1];
+      if (event.shiftKey) {
+        if (document.activeElement === firstFocusable || !activeModal.contains(document.activeElement)) {
+          event.preventDefault();
+          lastFocusable.focus();
+        }
+      } else if (document.activeElement === lastFocusable || !activeModal.contains(document.activeElement)) {
+        event.preventDefault();
+        firstFocusable.focus();
+      }
+      return;
+    }
+
     if (event.key !== 'Escape') return;
 
     if (activeModal) {

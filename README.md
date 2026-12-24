@@ -4,7 +4,7 @@ Landing page estática, mobile-first e sem dependências de build para o **Audit
 
 ## Estrutura do Projeto
 
-- `index.html` — Estrutura semântica B2B SaaS em PT-BR com SEO/GEO técnico (`SoftwareApplication` + `FAQPage` JSON-LD), Open Graph, mockup interativo de 2 abas no Hero, faixa de prova metodológica, PAS, "Para quem é", tabela comparativa responsiva, fluxo em 3 passos, CTA intermediário, entregas universais, privacidade LGPD/BYOK, FAQ (6 perguntas) e modais legais.
+- `index.html` — Estrutura semântica B2B SaaS em PT-BR com SEO/GEO técnico (`SoftwareApplication` + `FAQPage` JSON-LD), Open Graph, mockup interativo de 2 abas no Hero, faixa de prova metodológica, PAS, "Para quem é", tabela comparativa responsiva, fluxo em 3 passos, CTA intermediário, entregas universais, privacidade LGPD/BYOK, FAQ (7 perguntas) e modais legais.
 - `styles.css` — Design system dark analítico (`#090D16`, `#0D1320`, `#111827`, `#FFFFFF`, `#376CFF`, `#38BDF8`, `#10B981`), responsivo para Mobile, Tablet e Desktop.
 - `script.js` — Abas interativas acessíveis do mockup no Hero, menu mobile, FAQ accordion e modais de Termos de Uso e Política de Privacidade com suporte à tecla `Esc`.
 - `favicon.svg` — Ícone vetorial com a identidade do AuditaGEO.

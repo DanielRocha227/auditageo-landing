@@ -86,7 +86,7 @@
         "name": "Preciso ter chave de API para experimentar a ferramenta?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Não. No Modo Simulado Grátis você testa toda a experiência e os relatórios completos em 1 clique sem nenhuma chave. Quando quiser rodar uma auditoria real com os dados da sua marca, basta ativar o Modo API Real (BYOK) usando sua própria chave do Google Gemini."
+          "text": "Não. No Modo Simulado Grátis você testa toda a experiência e os relatórios completos em 1 clique sem nenhuma chave. Quando quiser rodar uma auditoria real com os dados da sua marca, basta ativar o Modo API Real (BYOK) usando sua própria chave do Google Gemini (o modo LLM Pura funciona no Free Tier do Google AI Studio; já o Search Grounding ao vivo exige faturamento ativo — Tier 1)."
         }
       },
       {
@@ -842,7 +842,7 @@
             </div>
             <h3>Dual Mode (LLM Pura vs. Busca)</h3>
             <p>
-              Compare lado a lado o que o modelo responde apenas pela memória treinada contra respostas com <strong>Search Grounding</strong> (busca na web), descobrindo onde sua marca aparece ou desaparece.
+              Compare lado a lado o que o modelo responde apenas pela memória treinada contra respostas com <strong>Search Grounding</strong> (busca na web), descobrindo onde sua marca aparece ou desaparece. <em>No Modo API Real (BYOK), <strong>LLM Pura</strong> funciona no Free Tier do Google AI Studio; <strong>Search Grounding</strong> ao vivo exige faturamento ativo (<strong>Tier 1</strong>).</em>
             </p>
           </article>
 
@@ -949,7 +949,7 @@
               </div>
               <div>
                 <h3>Chave própria apenas em memória (BYOK)</h3>
-                <p>Para auditorias reais, você pode usar sua própria <code>GEMINI_API_KEY</code> — ela fica apenas em memória na sessão ativa e nunca é gravada em servidor.</p>
+                <p>Para auditorias reais, você pode usar sua própria <code>GEMINI_API_KEY</code> — ela fica apenas em memória na sessão ativa e nunca é gravada em servidor. <em><strong>LLM Pura</strong> funciona no Free Tier do Google AI Studio; <strong>Search Grounding</strong> ao vivo exige faturamento ativo (<strong>Tier 1</strong>).</em></p>
               </div>
             </div>
 
@@ -983,7 +983,7 @@
       </div>
     </section>
 
-    <!-- K. FAQ Interativo (6 perguntas) -->
+    <!-- K. FAQ Interativo (7 perguntas) -->
     <section class="section section-alt" id="faq" aria-labelledby="faq-title">
       <div class="container container-narrow">
         <div class="section-header">
@@ -1047,7 +1047,7 @@
             </h3>
             <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" hidden>
               <p>
-                Não. No <strong>Modo Simulado Grátis</strong> você testa toda a experiência e os relatórios completos em 1 clique sem nenhuma chave. Quando quiser rodar uma auditoria real com os dados da sua marca, basta ativar o <strong>Modo API Real (BYOK)</strong> usando sua própria chave do Google Gemini.
+                Não. No <strong>Modo Simulado Grátis</strong> você testa toda a experiência e os relatórios completos em 1 clique sem nenhuma chave. Quando quiser rodar uma auditoria real com os dados da sua marca, basta ativar o <strong>Modo API Real (BYOK)</strong> usando sua própria chave do Google Gemini. No Google AI Studio, o modo <strong>LLM Pura</strong> funciona no Free Tier, enquanto o <strong>Search Grounding</strong> ao vivo exige faturamento ativo (<strong>Tier 1</strong>).
               </p>
             </div>
           </div>
@@ -1265,7 +1265,7 @@
             >
           </div>
 
-          <p class="form-feedback" id="diag-feedback" role="alert" aria-live="polite" hidden></p>
+          <p class="form-feedback" id="diag-feedback" role="alert" hidden></p>
 
           <button type="submit" class="btn btn-primary btn-block form-submit-btn">
             <span>Continuar no WhatsApp</span>
@@ -1353,7 +1353,7 @@
 
         <h3>1. Sem Cadastro Obrigatório</h3>
         <p>
-          Esta landing page e o aplicativo AuditaGEO não exigem criação de conta, login ou coleta de dados pessoais (como nome, e-mail, telefone ou dados de pagamento) para teste ou uso.
+          Esta landing page e o aplicativo AuditaGEO não exigem criação de conta, login ou coleta de dados pessoais (como nome, e-mail, telefone ou dados de pagamento) para teste ou uso. O formulário de diagnóstico via WhatsApp é <strong>estritamente opcional</strong> e não armazena dados em servidor da landing page.
         </p>
 
         <h3>2. Tratamento da Chave GEMINI_API_KEY (BYOK)</h3>
