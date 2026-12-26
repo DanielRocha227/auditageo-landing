@@ -822,6 +822,15 @@ code {
 .bar-blue-muted { background: rgba(55, 108, 255, 0.45); }
 .bar-cyan-muted { background: rgba(56, 189, 248, 0.42); }
 
+.bar-w-74 { width: 74%; }
+.bar-w-68 { width: 68%; }
+.bar-w-58 { width: 58%; }
+.bar-w-51 { width: 51%; }
+.bar-w-34 { width: 34%; }
+.bar-w-24 { width: 24%; }
+.bar-w-22 { width: 22%; }
+.bar-w-19 { width: 19%; }
+
 /* Tab 2 Readiness Checklist */
 .readiness-list {
   list-style: none;
@@ -1742,6 +1751,11 @@ code {
 
 .form-feedback[hidden] {
   display: none;
+}
+
+.diag-fallback-link {
+  text-decoration: underline;
+  color: inherit;
 }
 
 .form-submit-btn {

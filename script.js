@@ -1,7 +1,7 @@
-const COMMERCIAL_WHATSAPP = "5518991917506";
-
 (function () {
   'use strict';
+
+  const COMMERCIAL_WHATSAPP = "5518991917506";
 
   /* Sticky header elevation on scroll */
   var header = document.querySelector('.site-header');
@@ -269,14 +269,21 @@ const COMMERCIAL_WHATSAPP = "5518991917506";
       });
     });
 
+    function cleanField(val, maxLen) {
+      return String(val || '')
+        .replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, '')
+        .trim()
+        .slice(0, maxLen);
+    }
+
     diagForm.addEventListener('submit', function (event) {
       event.preventDefault();
       clearDiagnosticValidation();
 
-      var nome = nomeInput ? nomeInput.value.trim() : '';
-      var marca = marcaInput ? marcaInput.value.trim() : '';
-      var perfil = perfilSelect ? perfilSelect.value.trim() : '';
-      var objetivo = objetivoInput ? objetivoInput.value.trim() : '';
+      var nome = cleanField(nomeInput ? nomeInput.value : '', 80);
+      var marca = cleanField(marcaInput ? marcaInput.value : '', 120);
+      var perfil = cleanField(perfilSelect ? perfilSelect.value : '', 80);
+      var objetivo = cleanField(objetivoInput ? objetivoInput.value : '', 200);
 
       if (!nome) {
         if (nomeInput) {
@@ -326,9 +333,8 @@ const COMMERCIAL_WHATSAPP = "5518991917506";
         fallbackLink.href = whatsappUrl;
         fallbackLink.target = '_blank';
         fallbackLink.rel = 'noopener noreferrer';
+        fallbackLink.className = 'diag-fallback-link';
         fallbackLink.textContent = 'clique aqui para abrir o WhatsApp';
-        fallbackLink.style.textDecoration = 'underline';
-        fallbackLink.style.color = 'inherit';
         diagFeedback.appendChild(fallbackLink);
         diagFeedback.appendChild(document.createTextNode('.'));
         diagFeedback.hidden = false;
