@@ -3,6 +3,34 @@
 
   const COMMERCIAL_WHATSAPP = "5518991917506";
 
+  function cleanField(val, maxLen) {
+    return String(val || '')
+      .replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, '')
+      .trim()
+      .slice(0, maxLen);
+  }
+
+  function openWhatsAppWithFallback(message, feedbackEl) {
+    var whatsappUrl =
+      'https://wa.me/' + COMMERCIAL_WHATSAPP + '?text=' + encodeURIComponent(message);
+
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    if (feedbackEl) {
+      feedbackEl.classList.add('is-info');
+      feedbackEl.textContent =
+        'WhatsApp aberto em nova aba. Se não abriu automaticamente, ';
+      var fallbackLink = document.createElement('a');
+      fallbackLink.href = whatsappUrl;
+      fallbackLink.target = '_blank';
+      fallbackLink.rel = 'noopener noreferrer';
+      fallbackLink.className = 'diag-fallback-link';
+      fallbackLink.textContent = 'clique aqui para abrir o WhatsApp';
+      feedbackEl.appendChild(fallbackLink);
+      feedbackEl.appendChild(document.createTextNode('.'));
+      feedbackEl.hidden = false;
+    }
+  }
+
   /* Sticky header elevation on scroll */
   var header = document.querySelector('.site-header');
   function updateHeaderState() {
@@ -58,7 +86,7 @@
     });
   }
 
-  /* Interactive Hero Executive Mockup Tabs (Accessible ARIA Tabs) */
+  /* Interactive Hero Mockup Tabs (Accessible ARIA Tabs) */
   var mockupTabs = Array.prototype.slice.call(
     document.querySelectorAll('.mockup-tabs [role="tab"]')
   );
@@ -129,11 +157,44 @@
     });
   });
 
-  /* Accessible Modals (Diagnóstico Comercial, Termos de Uso & Política de Privacidade) */
+  /* Mobile Sticky Bar visibility via IntersectionObserver */
+  var mobileStickyBar = document.getElementById('mobile-sticky-bar');
+  var heroSection = document.querySelector('.hero');
+  var finalCtaSection = document.getElementById('cta-final');
+  var isHeroVisible = true;
+  var isFinalCtaVisible = false;
   var activeModal = null;
+
+  function updateMobileStickyBar() {
+    if (!mobileStickyBar) return;
+    var shouldShow = !isHeroVisible && !isFinalCtaVisible && !activeModal;
+    mobileStickyBar.classList.toggle('is-visible', shouldShow);
+    mobileStickyBar.setAttribute('aria-hidden', String(!shouldShow));
+  }
+
+  if (mobileStickyBar && 'IntersectionObserver' in window) {
+    var stickyObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.target === heroSection) {
+            isHeroVisible = entry.isIntersecting;
+          } else if (entry.target === finalCtaSection) {
+            isFinalCtaVisible = entry.isIntersecting;
+          }
+        });
+        updateMobileStickyBar();
+      },
+      { threshold: 0.08 }
+    );
+
+    if (heroSection) stickyObserver.observe(heroSection);
+    if (finalCtaSection) stickyObserver.observe(finalCtaSection);
+  }
+
+  /* Accessible Modals (Diagnóstico Comercial, Termos de Uso & Política de Privacidade) */
   var lastFocusedElement = null;
   var backgroundLandmarks = Array.prototype.slice.call(
-    document.querySelectorAll('header, main, footer')
+    document.querySelectorAll('header, main, footer, #mobile-sticky-bar')
   );
   var FOCUSABLE_SELECTOR =
     'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -165,6 +226,7 @@
   function clearDiagnosticValidation() {
     if (diagFeedback) {
       diagFeedback.hidden = true;
+      diagFeedback.classList.remove('is-info');
       diagFeedback.textContent = '';
     }
     if (diagForm) {
@@ -203,6 +265,7 @@
     modal.hidden = false;
     setBackgroundInert(true);
     document.body.classList.add('modal-open');
+    updateMobileStickyBar();
 
     var firstInput = modal.querySelector('input, select');
     var closeButton = modal.querySelector('[data-modal-close]');
@@ -220,6 +283,7 @@
       activeModal = null;
       setBackgroundInert(false);
       document.body.classList.remove('modal-open');
+      updateMobileStickyBar();
     }
     if (restoreFocus !== false && lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
       lastFocusedElement.focus();
@@ -252,29 +316,26 @@
     });
   });
 
-  /* Commercial Diagnostic Form -> WhatsApp */
+  /* Commercial Diagnostic Modal Form -> WhatsApp */
   if (diagForm) {
     var nomeInput = document.getElementById('diag-nome');
     var marcaInput = document.getElementById('diag-marca');
+    var concorrenteInput = document.getElementById('diag-concorrente');
     var objetivoInput = document.getElementById('diag-objetivo');
 
-    [nomeInput, marcaInput, perfilSelect].forEach(function (field) {
+    [nomeInput, marcaInput, concorrenteInput, perfilSelect, objetivoInput].forEach(function (field) {
       if (!field) return;
-      field.addEventListener('input', function () {
+      var clearErr = function () {
         field.classList.remove('is-invalid');
         if (diagFeedback && !diagFeedback.hidden) {
           diagFeedback.hidden = true;
+          diagFeedback.classList.remove('is-info');
           diagFeedback.textContent = '';
         }
-      });
+      };
+      field.addEventListener('input', clearErr);
+      field.addEventListener('change', clearErr);
     });
-
-    function cleanField(val, maxLen) {
-      return String(val || '')
-        .replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, '')
-        .trim()
-        .slice(0, maxLen);
-    }
 
     diagForm.addEventListener('submit', function (event) {
       event.preventDefault();
@@ -282,6 +343,7 @@
 
       var nome = cleanField(nomeInput ? nomeInput.value : '', 80);
       var marca = cleanField(marcaInput ? marcaInput.value : '', 120);
+      var concorrente = cleanField(concorrenteInput ? concorrenteInput.value : '', 120);
       var perfil = cleanField(perfilSelect ? perfilSelect.value : '', 80);
       var objetivo = cleanField(objetivoInput ? objetivoInput.value : '', 200);
 
@@ -310,35 +372,91 @@
       }
 
       var lines = [
-        'Olá! Gostaria de solicitar uma proposta de Diagnóstico GEO pelo AuditaGEO.',
+        'Olá! Quero receber o Diagnóstico GEO da minha marca pelo AuditaGEO.',
         '',
         '• Nome: ' + nome,
         '• Marca / Site: ' + marca,
         '• Perfil: ' + perfil
       ];
 
+      if (concorrente) {
+        lines.push('• Principal concorrente: ' + concorrente);
+      }
+
       if (objetivo) {
         lines.push('• Principal objetivo: ' + objetivo);
       }
 
-      var message = lines.join('\n');
-      var whatsappUrl =
-        'https://wa.me/' + COMMERCIAL_WHATSAPP + '?text=' + encodeURIComponent(message);
+      openWhatsAppWithFallback(lines.join('\n'), diagFeedback);
+    });
+  }
 
-      var opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-      if (!opened && diagFeedback) {
-        diagFeedback.textContent =
-          'Seu navegador bloqueou a abertura automática. Libere pop-ups para este site ou ';
-        var fallbackLink = document.createElement('a');
-        fallbackLink.href = whatsappUrl;
-        fallbackLink.target = '_blank';
-        fallbackLink.rel = 'noopener noreferrer';
-        fallbackLink.className = 'diag-fallback-link';
-        fallbackLink.textContent = 'clique aqui para abrir o WhatsApp';
-        diagFeedback.appendChild(fallbackLink);
-        diagFeedback.appendChild(document.createTextNode('.'));
-        diagFeedback.hidden = false;
+  /* Inline Final CTA Diagnostic Form -> WhatsApp */
+  var inlineForm = document.getElementById('form-inline-diag');
+  if (inlineForm) {
+    var inlineMarcaInput = document.getElementById('inline-marca');
+    var inlineConcorrenteInput = document.getElementById('inline-concorrente');
+    var inlinePerfilSelect = document.getElementById('inline-perfil');
+    var inlineFeedback = document.getElementById('inline-feedback');
+
+    function clearInlineValidation() {
+      if (inlineFeedback) {
+        inlineFeedback.hidden = true;
+        inlineFeedback.classList.remove('is-info');
+        inlineFeedback.textContent = '';
       }
+      var invalidEls = inlineForm.querySelectorAll('.is-invalid');
+      invalidEls.forEach(function (el) {
+        el.classList.remove('is-invalid');
+      });
+    }
+
+    [inlineMarcaInput, inlineConcorrenteInput, inlinePerfilSelect].forEach(function (field) {
+      if (!field) return;
+      var clearErr = function () {
+        field.classList.remove('is-invalid');
+        if (inlineFeedback && !inlineFeedback.hidden) {
+          inlineFeedback.hidden = true;
+          inlineFeedback.classList.remove('is-info');
+          inlineFeedback.textContent = '';
+        }
+      };
+      field.addEventListener('input', clearErr);
+      field.addEventListener('change', clearErr);
+    });
+
+    inlineForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      clearInlineValidation();
+
+      var marca = cleanField(inlineMarcaInput ? inlineMarcaInput.value : '', 120);
+      var concorrente = cleanField(inlineConcorrenteInput ? inlineConcorrenteInput.value : '', 120);
+      var perfil = cleanField(inlinePerfilSelect ? inlinePerfilSelect.value : '', 80);
+
+      if (!marca) {
+        if (inlineMarcaInput) {
+          inlineMarcaInput.classList.add('is-invalid');
+          inlineMarcaInput.focus();
+        }
+        if (inlineFeedback) {
+          inlineFeedback.textContent = 'Por favor, informe sua marca ou loja para continuar.';
+          inlineFeedback.hidden = false;
+        }
+        return;
+      }
+
+      var lines = [
+        'Olá! Quero receber o Diagnóstico GEO da minha marca pelo AuditaGEO.',
+        '',
+        '• Marca / Loja: ' + marca,
+        '• Perfil: ' + perfil
+      ];
+
+      if (concorrente) {
+        lines.push('• Principal concorrente: ' + concorrente);
+      }
+
+      openWhatsAppWithFallback(lines.join('\n'), inlineFeedback);
     });
   }
 

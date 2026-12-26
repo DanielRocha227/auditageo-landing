@@ -13,9 +13,20 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#conteudo-legal">Pular para o conteúdo</a>
+
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/" aria-label="Voltar para a página inicial do AuditaGEO">
+        <svg class="brand-mark" viewBox="0 0 64 64" width="32" height="32" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#111827"/>
+          <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="#1E293B" stroke-width="3"/>
+          <circle cx="32" cy="32" r="20" stroke="#376CFF" stroke-opacity="0.34" stroke-width="2.5"/>
+          <path d="M32 12A20 20 0 0 1 52 32" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M21 44L32 19L43 44" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M25.5 36.5H38.5" stroke="#376CFF" stroke-width="3.8" stroke-linecap="round"/>
+          <circle cx="46.5" cy="18.5" r="4" fill="#10B981"/>
+        </svg>
         <span class="brand-text">Audita<span class="brand-accent">GEO</span></span>
       </a>
       <div class="header-actions">
@@ -24,7 +35,7 @@
     </div>
   </header>
 
-  <main class="legal-page-main">
+  <main class="legal-page-main" id="conteudo-legal">
     <div class="container">
       <article class="legal-card">
         <h1>Política de Privacidade — AuditaGEO</h1>
@@ -73,7 +84,7 @@
       <div class="footer-links">
         <a class="footer-link-anchor" href="/termos.html">Termos de Uso</a>
         <a class="footer-link-anchor" href="/privacidade.html">Política de Privacidade</a>
-        <a class="footer-link-anchor" href="https://auditageo-njr5cx3ggx3ha8xzvnmahz.streamlit.app/" target="_blank" rel="noopener noreferrer">Abrir App</a>
+        <a class="footer-link-anchor" href="https://auditageo-njr5cx3ggx3ha8xzvnmahz.streamlit.app/?demo=1" target="_blank" rel="noopener noreferrer">Abrir App</a>
       </div>
     </div>
   </footer>
