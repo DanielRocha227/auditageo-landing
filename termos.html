@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Termos de Uso — AuditaGEO</title>
+  <meta name="description" content="Termos de Uso da plataforma AuditaGEO — Auditoria de Visibilidade em IA (GEO) e Risco YMYL.">
+  <meta name="theme-color" content="#090D16">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Voltar para a página inicial do AuditaGEO">
+        <span class="brand-text">Audita<span class="brand-accent">GEO</span></span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-secondary btn-sm" href="/">Voltar ao início</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal-page-main">
+    <div class="container">
+      <article class="legal-card">
+        <h1>Termos de Uso — AuditaGEO</h1>
+        <p class="legal-meta"><strong>Última atualização:</strong> 2026 • <strong>AuditaGEO</strong></p>
+
+        <h2>1. Objeto da Ferramenta</h2>
+        <p>
+          O AuditaGEO é uma ferramenta web de auditoria de visibilidade de marca em respostas de inteligência artificial (GEO — Generative Engine Optimization e análise de risco YMYL), oferecendo um Modo Simulado gratuito para demonstração e um Modo API Real no modelo BYOK (<em>Bring Your Own Key</em>).
+        </p>
+
+        <h2>2. Uso da Chave de API (BYOK)</h2>
+        <p>
+          Para executar auditorias reais no Modo API Real, o usuário fornece voluntariamente sua própria <code>GEMINI_API_KEY</code>. Eventuais custos, limites de cota e termos da API utilizada são de responsabilidade exclusiva do titular da chave perante o Google.
+        </p>
+
+        <h2>3. Natureza Probabilística das Respostas de IA</h2>
+        <p>
+          Respostas geradas por modelos de linguagem e mecanismos de busca podem variar entre execuções. Os indicadores (Presença Ponderada, Top-1 Share, sentimento, citações, avaliação YMYL e Scanner de Agent-Readiness) têm caráter analítico e de apoio à decisão estratégica, não substituindo aconselhamento jurídico, médico, financeiro ou regulatório.
+        </p>
+
+        <h2>4. Uso Adequado</h2>
+        <p>
+          O usuário compromete-se a utilizar o AuditaGEO de forma lícita, respeitando direitos de terceiros, termos de uso dos provedores de IA e boas práticas ao analisar domínios no Scanner de Agent-Readiness.
+        </p>
+
+        <h2>5. Disponibilidade e Exportação</h2>
+        <p>
+          Como cada sessão opera em um banco SQLite isolado e temporário, recomenda-se exportar os relatórios desejados (<code>.xlsx</code>, <code>.csv</code>, <code>.md</code> e <code>.db</code>) antes de encerrar ou recarregar a sessão.
+        </p>
+
+        <div class="legal-actions">
+          <a class="btn btn-primary btn-sm" href="/">Voltar à Landing Page</a>
+          <a class="btn btn-secondary btn-sm" href="/privacidade.html">Ler Política de Privacidade</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">Audita<span class="brand-accent">GEO</span></span>
+        <span class="footer-copy">© 2026 AuditaGEO. Todos os direitos reservados.</span>
+      </div>
+      <div class="footer-links">
+        <a class="footer-link-anchor" href="/termos.html">Termos de Uso</a>
+        <a class="footer-link-anchor" href="/privacidade.html">Política de Privacidade</a>
+        <a class="footer-link-anchor" href="https://auditageo-njr5cx3ggx3ha8xzvnmahz.streamlit.app/" target="_blank" rel="noopener noreferrer">Abrir App</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

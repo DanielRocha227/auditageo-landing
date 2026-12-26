@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de Privacidade — AuditaGEO</title>
+  <meta name="description" content="Política de Privacidade e compromisso LGPD da plataforma AuditaGEO (modelo BYOK e sessões SQLite isoladas).">
+  <meta name="theme-color" content="#090D16">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Voltar para a página inicial do AuditaGEO">
+        <span class="brand-text">Audita<span class="brand-accent">GEO</span></span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-secondary btn-sm" href="/">Voltar ao início</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal-page-main">
+    <div class="container">
+      <article class="legal-card">
+        <h1>Política de Privacidade — AuditaGEO</h1>
+        <p class="legal-meta"><strong>Última atualização:</strong> 2026 • <strong>Compromisso com transparência e LGPD</strong></p>
+
+        <h2>1. Sem Cadastro Obrigatório</h2>
+        <p>
+          Esta landing page e o aplicativo AuditaGEO não exigem criação de conta, login ou coleta de dados pessoais (como nome, e-mail, telefone ou dados de pagamento) para teste ou uso. O formulário de diagnóstico via WhatsApp é <strong>estritamente opcional</strong> e não armazena dados em servidor da landing page.
+        </p>
+
+        <h2>2. Tratamento da Chave GEMINI_API_KEY (BYOK)</h2>
+        <p>
+          Quando você utiliza o Modo API Real, sua <code>GEMINI_API_KEY</code> é mantida apenas em memória durante a sessão ativa do aplicativo. Ela nunca é gravada em servidor, banco de dados persistente ou compartilhada com terceiros além das chamadas diretas à API do Google Gemini feitas por sua solicitação.
+        </p>
+
+        <h2>3. Modo Simulado vs. Modo API Real</h2>
+        <ul>
+          <li><strong>Modo Simulado:</strong> zero envio de dados externos; toda a demonstração ocorre localmente na sessão.</li>
+          <li><strong>Modo API Real:</strong> os prompts, nomes de marca e concorrentes informados por você são enviados exclusivamente à API do Google Gemini usando a sua própria chave.</li>
+        </ul>
+
+        <h2>4. Banco SQLite Isolado por Sessão</h2>
+        <p>
+          Os resultados da sua auditoria são armazenados em um banco SQLite isolado e temporário vinculado apenas à sua sessão atual. Você pode exportar esse arquivo (<code>.db</code>) ou os relatórios (<code>.xlsx</code>, <code>.csv</code>, <code>.md</code>) para sua máquina antes de encerrar a sessão.
+        </p>
+
+        <h2>5. Infraestrutura e Logs Técnicos</h2>
+        <p>
+          Os provedores de hospedagem da landing page (Vercel) e do aplicativo web (Streamlit Community Cloud) podem processar dados técnicos padrão de conexão (como endereço IP e cabeçalhos HTTP) estritamente para entrega, segurança e estabilidade do serviço.
+        </p>
+
+        <div class="legal-actions">
+          <a class="btn btn-primary btn-sm" href="/">Voltar à Landing Page</a>
+          <a class="btn btn-secondary btn-sm" href="/termos.html">Ler Termos de Uso</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">Audita<span class="brand-accent">GEO</span></span>
+        <span class="footer-copy">© 2026 AuditaGEO. Todos os direitos reservados.</span>
+      </div>
+      <div class="footer-links">
+        <a class="footer-link-anchor" href="/termos.html">Termos de Uso</a>
+        <a class="footer-link-anchor" href="/privacidade.html">Política de Privacidade</a>
+        <a class="footer-link-anchor" href="https://auditageo-njr5cx3ggx3ha8xzvnmahz.streamlit.app/" target="_blank" rel="noopener noreferrer">Abrir App</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
